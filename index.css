@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #fbf7f3;
+  color: #2b2024;
+  font-family: 'Jost', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Arabic mode: full RTL + Tajawal typography */
+html[lang='ar'] {
+  scroll-behavior: smooth;
+}
+
+html[lang='ar'] body,
+html[lang='ar'] input,
+html[lang='ar'] select,
+html[lang='ar'] textarea,
+html[lang='ar'] button {
+  font-family: 'Tajawal', 'Jost', sans-serif;
+}
+
+html[lang='ar'] .font-serif {
+  font-family: 'Tajawal', 'Jost', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* Subtle scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Gentle image-placeholder shimmer to suggest a future photo */
+@keyframes placeholderGlow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+.placeholder-glow {
+  animation: placeholderGlow 6s ease-in-out infinite;
+}
